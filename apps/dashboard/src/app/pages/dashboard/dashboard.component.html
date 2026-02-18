@@ -1,0 +1,57 @@
+<div class="flex h-screen bg-gray-100">
+    <!-- Sidebar -->
+    <aside class="w-64 bg-indigo-700 text-white flex-shrink-0">
+        <div class="p-6">
+            <h1 class="text-2xl font-bold">TaskMaster</h1>
+        </div>
+        <nav class="mt-6 flex-1 px-4 space-y-2">
+            <a routerLink="/dashboard"
+                class="flex items-center p-3 rounded-lg hover:bg-indigo-600 transition-colors bg-indigo-800">
+                <lucide-icon [name]="LayoutDashboard" class="w-5 h-5 mr-3"></lucide-icon>
+                Dashboard
+            </a>
+            <a routerLink="/tasks" class="flex items-center p-3 rounded-lg hover:bg-indigo-600 transition-colors">
+                <lucide-icon [name]="ClipboardList" class="w-5 h-5 mr-3"></lucide-icon>
+                My Tasks
+            </a>
+            <a *ngIf="authService.currentUser()?.role === UserRole.OWNER || authService.currentUser()?.role === UserRole.ADMIN"
+                routerLink="/audit" class="flex items-center p-3 rounded-lg hover:bg-indigo-600 transition-colors">
+                <lucide-icon [name]="Database" class="w-5 h-5 mr-3"></lucide-icon>
+                Audit Log
+            </a>
+        </nav>
+        <div class="p-4 border-t border-indigo-600 mt-auto">
+            <div class="flex items-center mb-4 px-2">
+                <div class="w-8 h-8 rounded-full bg-indigo-400 flex items-center justify-center mr-3 text-sm font-bold">
+                    {{ authService.currentUser()?.firstName?.charAt(0) }}
+                </div>
+                <div>
+                    <p class="text-sm font-medium">{{ authService.currentUser()?.firstName }} {{
+                        authService.currentUser()?.lastName }}</p>
+                    <p class="text-xs text-indigo-300 capitalize">{{ authService.currentUser()?.role }}</p>
+                </div>
+            </div>
+            <button (click)="onLogout()"
+                class="w-full flex items-center p-2 rounded-lg hover:bg-indigo-600 transition-colors text-indigo-100 text-sm">
+                <lucide-icon [name]="LogOut" class="w-4 h-4 mr-2"></lucide-icon>
+                Sign Out
+            </button>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="flex-1 overflow-y-auto">
+        <header class="bg-white border-b border-gray-200 p-4">
+            <div class="flex justify-between items-center">
+                <h2 class="text-xl font-semibold text-gray-800">Welcome, {{ authService.currentUser()?.firstName }}!
+                </h2>
+                <div class="text-sm text-gray-500 italic">
+                    {{ authService.currentUser()?.organization?.name }}
+                </div>
+            </div>
+        </header>
+        <div class="p-6">
+            <router-outlet></router-outlet>
+        </div>
+    </main>
+</div>

@@ -1,0 +1,129 @@
+<div class="space-y-6">
+    <div class="flex justify-between items-center">
+        <div class="relative w-64">
+            <lucide-icon [name]="Search"
+                class="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-gray-400"></lucide-icon>
+            <input type="text" placeholder="Search tasks..."
+                class="pl-10 pr-4 py-2 w-full border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 text-sm">
+        </div>
+        <button (click)="onAddTask()"
+            class="bg-indigo-600 text-white px-4 py-2 rounded-lg flex items-center text-sm font-medium hover:bg-indigo-700 transition-colors">
+            <lucide-icon [name]="Plus" class="w-4 h-4 mr-2"></lucide-icon>
+            Add Task
+        </button>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6" cdkDropListGroup>
+        <!-- TO DO -->
+        <div class="bg-gray-50 p-4 rounded-xl border border-gray-200">
+            <div class="flex items-center justify-between mb-4">
+                <h3 class="font-semibold text-gray-700 flex items-center">
+                    <span class="w-2 h-2 rounded-full bg-gray-400 mr-2"></span>
+                    To Do
+                    <span class="ml-2 bg-gray-200 text-gray-600 text-xs px-2 py-0.5 rounded-full">{{ todoTasks.length
+                        }}</span>
+                </h3>
+            </div>
+            <div id="todoList" cdkDropList [cdkDropListData]="todoTasks" (cdkDropListDropped)="drop($event)"
+                class="min-h-[200px] space-y-3">
+                <div *ngFor="let task of todoTasks" cdkDrag
+                    class="bg-white p-4 rounded-lg shadow-sm border border-gray-100 cursor-move hover:border-indigo-300 transition-colors">
+                    <div class="flex justify-between items-start mb-2">
+                        <span
+                            [class]="'text-[10px] px-2 py-0.5 rounded-full font-bold uppercase ' + (task.category === TaskCategory.WORK ? 'bg-blue-100 text-blue-700' : 'bg-green-100 text-green-700')">
+                            {{ task.category }}
+                        </span>
+                        <div class="flex space-x-1">
+                            <button (click)="onEditTask(task)"
+                                class="text-gray-400 hover:text-indigo-500 transition-colors">
+                                <lucide-icon [name]="Edit2" class="w-3.5 h-3.5"></lucide-icon>
+                            </button>
+                            <button (click)="onDelete(task.id)"
+                                class="text-gray-400 hover:text-red-500 transition-colors">
+                                <lucide-icon [name]="Trash2" class="w-3.5 h-3.5"></lucide-icon>
+                            </button>
+                        </div>
+                    </div>
+                    <h4 class="text-sm font-medium text-gray-900 mb-1">{{ task.title }}</h4>
+                    <p class="text-xs text-gray-500 line-clamp-2">{{ task.description }}</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- IN PROGRESS -->
+        <div class="bg-gray-50 p-4 rounded-xl border border-gray-200">
+            <div class="flex items-center justify-between mb-4">
+                <h3 class="font-semibold text-gray-700 flex items-center">
+                    <span class="w-2 h-2 rounded-full bg-yellow-400 mr-2"></span>
+                    In Progress
+                    <span class="ml-2 bg-gray-200 text-gray-600 text-xs px-2 py-0.5 rounded-full">{{
+                        inProgressTasks.length }}</span>
+                </h3>
+            </div>
+            <div id="inProgressList" cdkDropList [cdkDropListData]="inProgressTasks" (cdkDropListDropped)="drop($event)"
+                class="min-h-[200px] space-y-3">
+                <div *ngFor="let task of inProgressTasks" cdkDrag
+                    class="bg-white p-4 rounded-lg shadow-sm border border-gray-100 cursor-move hover:border-indigo-300 transition-colors">
+                    <div class="flex justify-between items-start mb-2">
+                        <span
+                            [class]="'text-[10px] px-2 py-0.5 rounded-full font-bold uppercase ' + (task.category === TaskCategory.WORK ? 'bg-blue-100 text-blue-700' : 'bg-green-100 text-green-700')">
+                            {{ task.category }}
+                        </span>
+                        <div class="flex space-x-1">
+                            <button (click)="onEditTask(task)"
+                                class="text-gray-400 hover:text-indigo-500 transition-colors">
+                                <lucide-icon [name]="Edit2" class="w-3.5 h-3.5"></lucide-icon>
+                            </button>
+                            <button (click)="onDelete(task.id)"
+                                class="text-gray-400 hover:text-red-500 transition-colors">
+                                <lucide-icon [name]="Trash2" class="w-3.5 h-3.5"></lucide-icon>
+                            </button>
+                        </div>
+                    </div>
+                    <h4 class="text-sm font-medium text-gray-900 mb-1">{{ task.title }}</h4>
+                    <p class="text-xs text-gray-500 line-clamp-2">{{ task.description }}</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- DONE -->
+        <div class="bg-gray-50 p-4 rounded-xl border border-gray-200">
+            <div class="flex items-center justify-between mb-4">
+                <h3 class="font-semibold text-gray-700 flex items-center">
+                    <span class="w-2 h-2 rounded-full bg-green-500 mr-2"></span>
+                    Done
+                    <span class="ml-2 bg-gray-200 text-gray-600 text-xs px-2 py-0.5 rounded-full">{{ doneTasks.length
+                        }}</span>
+                </h3>
+            </div>
+            <div id="doneList" cdkDropList [cdkDropListData]="doneTasks" (cdkDropListDropped)="drop($event)"
+                class="min-h-[200px] space-y-3">
+                <div *ngFor="let task of doneTasks" cdkDrag
+                    class="bg-white p-4 rounded-lg shadow-sm border border-gray-100 cursor-move opacity-75 grayscale-[0.5]">
+                    <div class="flex justify-between items-start mb-2">
+                        <span
+                            [class]="'text-[10px] px-2 py-0.5 rounded-full font-bold uppercase bg-gray-100 text-gray-500'">
+                            {{ task.category }}
+                        </span>
+                        <div class="flex space-x-1">
+                            <button (click)="onEditTask(task)"
+                                class="text-gray-400 hover:text-indigo-500 transition-colors">
+                                <lucide-icon [name]="Edit2" class="w-3.5 h-3.5"></lucide-icon>
+                            </button>
+                            <button (click)="onDelete(task.id)"
+                                class="text-gray-400 hover:text-red-500 transition-colors">
+                                <lucide-icon [name]="Trash2" class="w-3.5 h-3.5"></lucide-icon>
+                            </button>
+                        </div>
+                    </div>
+                    <h4 class="text-sm font-medium text-gray-400 line-through mb-1">{{ task.title }}</h4>
+                    <p class="text-xs text-gray-400 line-clamp-2">{{ task.description }}</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <app-task-dialog *ngIf="showDialog()" [task]="selectedTask()" (close)="showDialog.set(false)"
+        (save)="onSaveTask($event)">
+    </app-task-dialog>
+</div>
