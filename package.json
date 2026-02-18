@@ -1,0 +1,13 @@
+{
+  "name": "@achallenge-7031b387-4de0-43f1-af8b-e24d205ade12/source",
+  "version": "0.0.0",
+  "license": "MIT",
+  "scripts": {},
+  "private": true,
+  "dependencies": {},
+  "devDependencies": {
+    "@nx/js": "22.5.1",
+    "@nx/workspace": "22.5.1",
+    "nx": "22.5.1"
+  }
+}
